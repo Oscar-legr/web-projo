@@ -1,0 +1,37 @@
+async function EnvoyerAPIREST()
+{
+    // Vérifier si les 4 éléments HTML existent et mettre une valeur par défaut
+    var input_trame_dmx = "7F7F7F7F7F";
+    if(document.getElementById("input_trame_dmx") != null)
+        input_trame_dmx = document.getElementById("input_trame_dmx").value;
+
+    var input_adresseip = "172.20.21.184";
+    console.log("INPUT ADRESSE IP : " + document.getElementById("input_adresseip"));
+    if(document.getElementById("input_adresseip") != null)
+        input_adresseip = document.getElementById("input_adresseip").value;
+
+    var input_univers = "14";
+    if(document.getElementById("input_univers") != null)
+        input_univers = document.getElementById("input_univers").value;
+
+    var input_canal = "1";
+    if(document.getElementById("input_canal") != null)
+        input_canal = document.getElementById("input_canal").value;
+
+
+    // Préparation des informations à envoyer à l'API REST : 1) l'URL de l'API REST (url_api_rest), 2) la méthode HTTP (methode), 3) les données à envoyer (donnees)
+    var url_api_rest = "/M02SW/API_REST/api_rest_dmx.php";
+    var methode = "PUT";
+    var entete =  { 'Authorization': 'Bearer 8430a8314ab415f22739671589ce8c859d0f61d11dfe2abe650baf49e09f194c', 'Content-Type': 'application/json'};
+    var donnees = { univers: input_univers, adresseip: input_adresseip, canal:input_canal, valeur: input_trame_dmx };
+ 
+    // Création de l'objet Request contenant toutes les 3 informations précédentes
+    const request = new Request(url_api_rest, { method: methode, headers: entete, body: JSON.stringify(donnees)});
+
+    // Envoi de la requête avec la fonction fetch() et récupèration de l'entête de la réponse
+    const entete_reponse_http = await fetch(request);
+    // console.log("HTTP " + entete_reponse_http.status + " " + entete_reponse_http.statusText);
+    // Récupèration du corps de la réponse au format JSON
+    const corps_reponse_http = await entete_reponse_http.json();
+    // console.log(corps_reponse_http);
+}
