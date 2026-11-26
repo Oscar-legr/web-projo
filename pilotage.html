@@ -1,17 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eclairage lumineux</title>
+    <link rel="stylesheet" href="style.css">
+    <title>Envoi Trame DMX - Oscar</title>
 </head>
-<header>
-    <h1>Site pour Envoyer des trames aux projecteurs</h1>
-</header>
+
+
 <body>
-    <input type="text" id="input_trame_dmx">
-    <button onclick="EnvoyerAPIREST()">Envoyer</button>
+    <section>
+        <form>
+    <h1> Envoi d'une trame DMX</h1>
+
+    <label for="input_adresseip">Adresse IP:</label>
+    <input type="text" id="input_adresseip" placeholder="Ex: 172.20.21.184" value="172.20.21.184">  
+    <br>
+    <label for="input_univers">Univers :</label>
+    <input type="text" id="input_univers" placeholder="Ex: 14" value="14">
+    <br>
+    <label for="input_canal">Canal :</label>
+    <input type="text" id="input_canal" placeholder="Ex: 1" value="1">
+    <br>    
+    <label for="input_trame_dmx">Trame DMX (hexa) :</label>
+    <input type="text" id="input_trame_dmx" placeholder="Ex: 7F7F7F7F7F" oninput="TrameValide()">
+    <br/>
+    <p>
+            <span id="span_longueur" class="vert">Longueur</span>
+    </p>
+    <p>
+            <span id="span_hexa" class="vert">Hexa</span>
+    </p>
+    <div>
+        <input type="range" id="range_canal1" min="0" max="255" class="vertical-slider" value="0" onchange="ChangerInputTrameDMX()">
+        <input type="range" id="range_canal2" min="0" max="255" class="vertical-slider" value="0" onchange="ChangerInputTrameDMX()">
+        <input type="range" id="range_canal3" min="0" max="255" class="vertical-slider" value="0" onchange="ChangerInputTrameDMX()">
+        <input type="range" id="range_canal4" min="0" max="255" class="vertical-slider" value="0" onchange="ChangerInputTrameDMX()">
+        <input type="range" id="range_canal5" min="0" max="255" class="vertical-slider" value="0" onchange="ChangerInputTrameDMX()">
+    </div>
+    <input type="button" onclick="EnvoyerAPIREST()" value="Envoyer">
+    <input type="button" onclick="FullOn()" value="FullOn">
+    <input type="button" onclick="FullOff()" value="FullOff">
+
+
     <script type="text/javascript" src="ajax_api_rest.js"></script>
-    
+    </section>
+    </form>
+
 </body>
 </html>

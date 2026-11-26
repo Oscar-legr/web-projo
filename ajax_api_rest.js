@@ -19,6 +19,7 @@ async function EnvoyerAPIREST()
         input_canal = document.getElementById("input_canal").value;
 
 
+
     // Préparation des informations à envoyer à l'API REST : 1) l'URL de l'API REST (url_api_rest), 2) la méthode HTTP (methode), 3) les données à envoyer (donnees)
     var url_api_rest = "/M02SW/API_REST/api_rest_dmx.php";
     var methode = "PUT";
@@ -34,4 +35,82 @@ async function EnvoyerAPIREST()
     // Récupèration du corps de la réponse au format JSON
     const corps_reponse_http = await entete_reponse_http.json();
     // console.log(corps_reponse_http);
+   
+}
+
+function TrameValide()
+{
+    var input_trame_dmx = document.getElementById("input_trame_dmx").value;
+    if(input_trame_dmx.length % 2 == 0)
+    {
+        document.getElementById("span_longueur").className = "vert";
+    }
+    else
+    {
+        document.getElementById("span_longueur").className = "rouge";
+    }
+
+
+
+
+    var queDeLHexa = true;
+
+    for(var i = 0; i < input_trame_dmx.length; i++)
+    {
+        if(!((input_trame_dmx[i] >= '0' && input_trame_dmx[i] <= '9') ||
+             (input_trame_dmx[i] >= 'A' && input_trame_dmx[i] <= 'F')))
+        {
+            queDeLHexa = false;
+        }
+    }
+
+    if(queDeLHexa == true)
+    {
+        document.getElementById("span_hexa").className = "vert";
+    }
+    else
+    {
+        document.getElementById("span_hexa").className = "rouge";
+    }
+}
+
+function ChangerInputTrameDMX() 
+{
+    var range_canal1 = document.getElementById("range_canal1").value;
+    var range_canal1_hexa = Number(range_canal1).toString(16).toUpperCase().padStart(2,'0');
+    document.getElementById("input_trame_dmx").value = range_canal1_hexa;
+
+    var range_canal2 = document.getElementById("range_canal2").value;
+    var range_canal2_hexa = Number(range_canal2).toString(16).toUpperCase().padStart(2,'0');
+    document.getElementById("input_trame_dmx").value = range_canal2_hexa;
+
+    var range_canal3 = document.getElementById("range_canal3").value;
+    var range_canal3_hexa = Number(range_canal3).toString(16).toUpperCase().padStart(2,'0');
+    document.getElementById("input_trame_dmx").value = range_canal3_hexa;
+
+    var range_canal4 = document.getElementById("range_canal4").value;
+    var range_canal4_hexa = Number(range_canal4).toString(16).toUpperCase().padStart(2,'0');
+    document.getElementById("input_trame_dmx").value = range_canal4_hexa;
+
+    var range_canal5 = document.getElementById("range_canal5").value;
+    var range_canal5_hexa = Number(range_canal5).toString(16).toUpperCase().padStart(2,'0');
+    document.getElementById("input_trame_dmx").value = range_canal5_hexa;
+
+    document.getElementById("input_trame_dmx").value = range_canal1_hexa + range_canal2_hexa + range_canal3_hexa + range_canal4_hexa + range_canal5_hexa;
+}
+
+function FullOn{
+    document.getElementById("range_canal1").value = 255;
+    document.getElementById("range_canal2").value = 255;
+    document.getElementById("range_canal3").value = 255;
+    document.getElementById("range_canal4").value = 255;
+    document.getElementById("range_canal5").value = 255;
+}
+
+function FullOff{
+    document.getElementById("range_canal1").value = 0;
+    document.getElementById("range_canal2").value = 0;
+    document.getElementById("range_canal3").value = 0;
+    document.getElementById("range_canal4").value = 0;
+    document.getElementById("range_canal5").value = 0;
 }
