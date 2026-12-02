@@ -114,3 +114,18 @@ function FullOff{
     document.getElementById("range_canal4").value = 0;
     document.getElementById("range_canal5").value = 0;
 }
+
+function TrameValide(){
+
+    var trame = documentgetElementbyId("input_trame_DMX").value;
+        if(trame.length %2==0)
+        {
+            document.getElementbyId("span_longeur").className="vert";
+        }
+        else{
+                document.getElementbyId("span_longeur").className="rouge"
+            }
+
+
+
+}
